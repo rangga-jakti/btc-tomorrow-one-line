@@ -1,20 +1,17 @@
-"""Write the one-line BTC tomorrow close call for the make.fun bounty.
+"""BTC tomorrow close call, one line, 126 characters.
 
-Deterministic, standard library only: no network, no files read, no clock.
-Writes exactly one line of 108 characters to <output>/entry.txt with no
-trailing newline.
+Writes the entry line to entry.txt inside MAKEFUN_OUTPUT_DIR
+(or /output when the variable is unset), with no trailing newline.
 """
 
 import os
 from pathlib import Path
 
 LINE = (
-    "BTC closes tomorrow at $45,400 as spot ETF outflows accelerate after "
-    "November CPI printed 3.7% year on year."
+    "Long-gamma dealers buy every dip under the $104k call wall and sell "
+    "every rip; spot pins at $104,250 into the 00:00 UTC close."
 )
 
-# The sealed gate accepts 1 to 160 characters. Fail loudly here rather
-# than shipping a line the gate would refuse.
 if not 1 <= len(LINE) <= 160:
     raise ValueError(f"entry line is {len(LINE)} characters, must be 1-160")
 
